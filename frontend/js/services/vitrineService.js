@@ -9,7 +9,8 @@ async function requisitar(caminho, metodo = 'GET', dados) {
       body: dados === undefined ? undefined : JSON.stringify(dados)
     });
   } catch (erro) {
-    throw new Error('API inacessível. Confira o Flask, a porta e o endereço do frontend.');
+    console.warn('API inacessível, usando modo offline (localStorage).');
+    return modoOffline(caminho, metodo, dados);
   }
   if (resposta.status === 204) return null;
   const resultado = await resposta.json();
@@ -17,6 +18,34 @@ async function requisitar(caminho, metodo = 'GET', dados) {
     throw new Error(resultado.erro || `Operação recusada: HTTP ${resposta.status}.`);
   }
   return resultado;
+}
+
+// Modo offline (GitHub Pages / Flask desligado): simula a API no localStorage.
+const SEMENTES = {
+  categorias: [{ id: 1, nome: 'Alimentação' }, { id: 2, nome: 'Artesanato' }, { id: 3, nome: 'Tecnologia' }],
+  servicos: [
+    { id: 1, nome: 'Maré Alta Artesanatos', categoria: 'Artesanato', bairro: 'Centro', precoBase: 35,
+      telefone: '48991234567', descricao: 'Peças feitas à mão com argila local.' },
+    { id: 2, nome: 'Garopaba Web Studio', categoria: 'Tecnologia', bairro: 'Ferrugem', precoBase: 150,
+      telefone: '48998765432', descricao: 'Sites responsivos para o comércio local.' }
+  ]
+};
+
+function modoOffline(caminho, metodo, dados) {
+  const [, recurso, id] = caminho.split('/');
+  const chave = `pw2_offline_${recurso}`;
+  let lista = JSON.parse(localStorage.getItem(chave) || 'null') || SEMENTES[recurso] || [];
+  if (metodo === 'GET') return lista;
+  if (metodo === 'POST') {
+    const novo = { id: Date.now(), ...dados };
+    lista.push(novo);
+    localStorage.setItem(chave, JSON.stringify(lista));
+    return novo;
+  }
+  if (metodo === 'PUT') lista = lista.map(item => (String(item.id) === id ? { ...item, ...dados } : item));
+  if (metodo === 'DELETE') lista = lista.filter(item => String(item.id) !== id);
+  localStorage.setItem(chave, JSON.stringify(lista));
+  return null;
 }
 
 

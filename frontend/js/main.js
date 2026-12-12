@@ -87,4 +87,4 @@ document.getElementById('vitrineContainer').addEventListener('click', async even
   }
 });
 
-if (await atualizarLista()) exibirMensagem('Conectado à API e ao MariaDB.');
+if (await atualizarLista()) exibirMensagem('Lista carregada (API ou modo offline).');
