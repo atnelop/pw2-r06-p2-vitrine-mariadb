@@ -1,0 +1,57 @@
+/* Tema "Pôr do Sol em Garopaba" — sobrescreve as cores padrão do Bootstrap 5.3 */
+:root {
+  --sol-900: #431407; --sol-800: #7c2d12; --sol-700: #9a3412; --sol-600: #c2410c;
+  --sol-500: #ea580c; --sol-400: #fb923c; --sol-100: #ffedd5; --sol-50: #fff7ed;
+  --mar-700: #0f766e; --mar-600: #0d9488; --areia: #fafaf9; --tinta: #1c1917; --cinza: #78716c;
+  --bs-primary: #ea580c; --bs-primary-rgb: 234, 88, 12;
+  --bs-success: #0f766e; --bs-success-rgb: 15, 118, 110;
+  --bs-link-color: #c2410c; --bs-link-color-rgb: 194, 65, 12;
+  --bs-link-hover-color: #9a3412; --bs-link-hover-color-rgb: 154, 52, 18;
+  --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bs-border-radius: .65rem;
+}
+body { background: var(--areia); color: var(--tinta); }
+h1, h2, h3, .font-titulo { font-family: 'Outfit', var(--bs-body-font-family); letter-spacing: -.01em; }
+.btn { font-weight: 600; }
+.btn-primary {
+  --bs-btn-bg: #ea580c; --bs-btn-border-color: #ea580c;
+  --bs-btn-hover-bg: #c2410c; --bs-btn-hover-border-color: #c2410c;
+  --bs-btn-active-bg: #9a3412; --bs-btn-active-border-color: #9a3412;
+  --bs-btn-disabled-bg: #ea580c; --bs-btn-disabled-border-color: #ea580c;
+}
+.btn-outline-primary {
+  --bs-btn-color: #c2410c; --bs-btn-border-color: #ea580c;
+  --bs-btn-hover-bg: #ea580c; --bs-btn-hover-border-color: #ea580c; --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #c2410c; --bs-btn-active-border-color: #c2410c;
+}
+.btn-success {
+  --bs-btn-bg: #0f766e; --bs-btn-border-color: #0f766e;
+  --bs-btn-hover-bg: #115e59; --bs-btn-hover-border-color: #115e59;
+  --bs-btn-active-bg: #134e4a; --bs-btn-active-border-color: #134e4a;
+}
+.btn-outline-success {
+  --bs-btn-color: #0f766e; --bs-btn-border-color: #0f766e;
+  --bs-btn-hover-bg: #0f766e; --bs-btn-hover-border-color: #0f766e; --bs-btn-hover-color: #fff;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--sol-400); box-shadow: 0 0 0 .25rem rgba(234, 88, 12, .18);
+}
+.form-check-input:checked { background-color: var(--sol-500); border-color: var(--sol-500); }
+.alert-info { --bs-alert-bg: var(--sol-50); --bs-alert-border-color: var(--sol-100); --bs-alert-color: var(--sol-800); }
+.card { border-color: #e7e5e4; }
+.topo-sol {
+  background: linear-gradient(120deg, var(--sol-900) 0%, var(--sol-700) 45%, var(--sol-500) 100%);
+  color: #fff; border-bottom: 4px solid var(--sol-400);
+}
+.topo-sol .rotulo {
+  display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+  padding: .3rem .8rem; border-radius: 50px;
+}
+.rodape-sol { color: var(--cinza); font-size: .85rem; border-top: 1px solid #e7e5e4; }
+.card-indice { transition: transform .2s, box-shadow .2s; border-top: 4px solid var(--sol-500) !important; }
+.card-indice:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -12px rgba(124, 45, 18, .3) !important; }
+.icone-indice {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--sol-100); color: var(--sol-600); font-size: 1.4rem;
+}

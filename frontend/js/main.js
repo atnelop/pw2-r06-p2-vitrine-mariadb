@@ -87,4 +87,4 @@ document.getElementById('vitrineContainer').addEventListener('click', async even
   }
 });
 
-if (await atualizarLista()) exibirMensagem('Lista carregada (API ou modo offline).');
+if (await atualizarLista()) exibirMensagem('Lista carregada (API local ou modo offline no navegador).');

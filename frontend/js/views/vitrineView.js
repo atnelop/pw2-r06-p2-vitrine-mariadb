@@ -4,12 +4,12 @@ export function renderizarCards(servicos) {
   document.getElementById('vitrineContainer').innerHTML = servicos.map(item => `
     <div class="col-md-6 col-lg-4"><article class="card h-100 shadow-sm">
       <div class="card-body">
-        <span class="badge text-bg-primary">${escapeHtml(item.categoria)}</span>
-        <h2 class="h5 mt-3">${escapeHtml(item.nome)}</h2>
-        <p>${escapeHtml(item.bairro)} · ${formatarMoeda(item.precoBase)}</p>
+        <span class="badge text-bg-success">${escapeHtml(item.categoria)}</span>
+        <h2 class="h5 fw-bold mt-3">${escapeHtml(item.nome)}</h2>
+        <p class="text-secondary small mb-2"><i class="bi bi-geo-alt"></i> ${escapeHtml(item.bairro)} · <strong class="text-primary">${formatarMoeda(item.precoBase)}</strong></p>
         <p class="card-text">${escapeHtml(item.descricao)}</p>
-        <p>Telefone: ${escapeHtml(item.telefone)}</p>
-        <button type="button" class="btn btn-outline-success btn-sm"
+        <p class="small"><i class="bi bi-telephone"></i> ${escapeHtml(item.telefone)}</p>
+        <button type="button" class="btn btn-outline-primary btn-sm"
           data-acao="editar" data-id="${item.id}">Editar</button>
         <button type="button" class="btn btn-outline-danger btn-sm"
           data-acao="excluir" data-id="${item.id}">Excluir</button>

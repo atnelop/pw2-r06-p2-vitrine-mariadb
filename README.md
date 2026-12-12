@@ -2,7 +2,7 @@
 
 Programação para Internet 2 — CST Sistemas para Internet · IFSC Garopaba (2026/2).
 
-Paleta de cores personalizada (tons de roxo/rosa) em relação ao material-base da disciplina.
+Tema visual próprio "Pôr do Sol em Garopaba" (laranja + areia), aplicado via `tema.css` sobre o Bootstrap 5.
 
 ## Como rodar
 
